@@ -1,6 +1,6 @@
 (function () {
   var HREF = 'lessons/index.html';
-  var LABEL = 'دروس الشرح والألعاب';
+  var LABEL = 'الدروس التفاعلية';
   function add() {
     var row = document.querySelector('.dt-actions');
     if (!row || row.querySelector('[data-lessons-link]')) return;
