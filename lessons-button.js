@@ -1,0 +1,23 @@
+(function () {
+  var HREF = 'lessons/index.html';
+  var LABEL = 'دروس الشرح والألعاب';
+  function add() {
+    var row = document.querySelector('.dt-actions');
+    if (!row || row.querySelector('[data-lessons-link]')) return;
+    var sample = row.querySelectorAll('button')[1] || row.querySelector('button');
+    if (!sample) return;
+    var b = sample.cloneNode(true);
+    b.setAttribute('data-lessons-link', '1');
+    b.setAttribute('type', 'button');
+    b.removeAttribute('aria-pressed');
+    b.textContent = LABEL;
+    b.addEventListener('click', function () { window.location.href = HREF; });
+    row.appendChild(b);
+  }
+  var tries = 0;
+  var t = setInterval(function () {
+    add();
+    if (++tries > 40 || document.querySelector('[data-lessons-link]')) clearInterval(t);
+  }, 250);
+  document.addEventListener('DOMContentLoaded', add);
+})();
